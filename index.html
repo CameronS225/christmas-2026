@@ -7,23 +7,35 @@
 <meta name="theme-color" content="#082f29">
 <title>Merry Christmas 2026 | Kristee-Ana &amp; Cameron</title>
 <meta name="description" content="A Christmas card from Kristee-Ana and Cameron.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#204d41,#082f29 70%);color:#faf7ec;font-family:Georgia,serif;display:grid;place-items:center;padding:16px}
-main{width:min(100%,560px);text-align:center}h1{font-size:clamp(25px,4.5vw,34px);font-weight:400;margin:0 0 12px;color:#f3e3b9}figure{margin:0 auto;width:min(100%,calc((100svh - 160px) * 5 / 7));max-width:500px;min-width:min(100%,270px)}img{display:block;width:100%;height:auto;aspect-ratio:5/7;box-shadow:0 14px 45px #001b1680;border-radius:3px}#back{display:none}figure.flipped #front{display:none}figure.flipped #back{display:block}
+main{width:min(100%,560px);text-align:center;position:relative;z-index:1}h1{font-size:clamp(25px,4.5vw,34px);font-weight:400;margin:0 0 12px;color:#f3e3b9}figure{position:relative;container-type:inline-size;margin:0 auto;width:min(100%,calc((100svh - 160px) * 5 / 7));max-width:500px;min-width:min(100%,270px)}img{display:block;width:100%;height:auto;aspect-ratio:5/7;box-shadow:0 14px 45px #001b1680;border-radius:3px}#back{display:none}figure.flipped #front,figure.flipped .note{display:none}figure.flipped #back{display:block}
+.note{position:absolute;top:83.5%;left:5%;width:90%;color:#194238;font-family:'Caveat','Bradley Hand','Segoe Print','Chalkboard SE',cursive;font-weight:600;font-size:clamp(12px,4.5cqw,22.5px);line-height:1.02;letter-spacing:0;text-align:center;white-space:normal}
+.note .signoff{display:block;margin-top:.22em}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.flake{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);background:#fffdf2;border-radius:50%;opacity:var(--alpha);box-shadow:0 0 5px #fff9;animation:fall var(--time) linear var(--delay) infinite}
+@keyframes fall{0%{transform:translate3d(0,-15px,0)}50%{transform:translate3d(var(--sway),50vh,0)}100%{transform:translate3d(0,105vh,0)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
 button{font:600 16px system-ui,sans-serif;color:#0b382e;background:#f4e2b6;border:1px solid #f4e2b6;border-radius:999px;padding:12px 26px;min-height:48px;cursor:pointer;margin-top:14px}button:focus-visible{outline:3px solid white;outline-offset:4px}p{font:14px system-ui,sans-serif;color:#d6e1d9;margin:9px 0 0}noscript img{display:block!important;margin-top:15px}
 @media(max-height:550px){figure{width:min(100%,380px)}}
-@media print{body{display:block;background:white;color:black}h1,button,p{display:none}figure{width:100%;max-width:none}#front,#back{display:block!important;box-shadow:none;break-after:page}}
+@media print{body{display:block;background:white;color:black}h1,button,p,.snow{display:none}.note,figure.flipped .note{display:block}figure{width:100%;max-width:none}#front,#back{display:block!important;box-shadow:none;break-after:page}}
 </style>
 </head>
-<body><main><h1>Merry Christmas, Dad!</h1>
+<body><div class="snow" id="snow" aria-hidden="true"></div><main><h1>Merry Christmas, Dad!</h1>
 <figure id="card">
 <img id="front" src="front.jpg" width="2400" height="3360" alt="Merry Christmas, Kristee-Ana and Cameron, 2026. A photo of us smiling and throwing shakas.">
+<div class="note">Dad, we wish we could hand this to you in person but digital will have to do!<span class="signoff">Merry Christmas, Cameron &amp; Kristee-Ana</span></div>
 <img id="back" src="back.jpg" width="1500" height="2100" alt="Nativity scene. O come, let us adore Him. May the peace of Christ fill your home this Christmas and stay with you throughout the new year. With love, Kristee-Ana and Cameron.">
 </figure>
 <button id="flip" type="button" aria-controls="card" aria-pressed="false">Turn card over</button>
 <p id="status" aria-live="polite">Front of card</p>
 <noscript><p><a style="color:#f4e2b6" href="back.jpg">Read the back of the card</a></p></noscript>
 </main><script>
+const snow=document.querySelector('#snow');
+for(let i=0;i<46;i++){const f=document.createElement('span');f.className='flake';f.style.setProperty('--x',((i*31.73)%100)+'%');f.style.setProperty('--size',(2+(i%5)*.8)+'px');f.style.setProperty('--alpha',(.25+(i%6)*.1).toFixed(2));f.style.setProperty('--time',(8+(i%9)*1.35)+'s');f.style.setProperty('--delay',(-((i*2.79)%18))+'s');f.style.setProperty('--sway',((i%2?1:-1)*(15+i%7*7))+'px');snow.appendChild(f);}
 const card=document.querySelector('#card'),button=document.querySelector('#flip'),status=document.querySelector('#status');
 function flip(){const show=card.classList.toggle('flipped');button.setAttribute('aria-pressed',String(show));button.textContent=show?'Return to front':'Turn card over';status.textContent=show?'Back of card':'Front of card';}
 button.addEventListener('click',flip);
